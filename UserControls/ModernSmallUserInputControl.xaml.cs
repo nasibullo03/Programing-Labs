@@ -20,7 +20,6 @@ namespace Programing_Labs.UserControls
     /// </summary>
     public partial class ModernSmallUserInputControl : UserControl
     {
-
         public ModernSmallUserInputControl()
         {
             InitializeComponent();
@@ -30,8 +29,6 @@ namespace Programing_Labs.UserControls
         public string Title { get; set; }
         public Brush ForegroundColor { get; set; }
         public float FontSizeValue { get; set; }
-
-
 
     }
 }
