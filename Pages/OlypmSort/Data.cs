@@ -107,7 +107,7 @@ namespace Programing_Labs.Pages.OlympSort
       SortDatas?.Clear();
       Count = 0;
       EditableList?.Clear();
-      SortDataView.Items.Refresh();
+      SortDataView?.Items.Refresh();
     }
 
     public static void PrepareDataForEditing(TextBox XiTextBox, Label LblXi)

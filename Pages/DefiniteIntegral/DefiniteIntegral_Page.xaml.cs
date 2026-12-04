@@ -15,9 +15,11 @@ namespace Programing_Labs.Pages.DefiniteIntegral
 
         public enum InputType { TextBoxA, TextBoxB, TextBoxN, TextBoxE, TextBoxFx }
         public enum MethodType { Rectangle, Trepezoida, Simpson }
+
         private Dictionary<InputType, TextBox> UITextBoxes { get; set; }
 
-        
+        private readonly bool[] IsCheckedMethod = new bool[3];
+
         #endregion
 
         public DefiniteIntegral_Page()
@@ -69,6 +71,9 @@ namespace Programing_Labs.Pages.DefiniteIntegral
         {
             if (Check.CheckTextBoxesValues(UITextBoxes))
             {
+                Array.Clear(IsCheckedMethod, 0, IsCheckedMethod.Length);
+                IsCheckedMethod[(int)type] = true;
+
                 ClearGraph();
                 switch (type)
                 {
@@ -154,26 +159,8 @@ namespace Programing_Labs.Pages.DefiniteIntegral
 
         private void WpfPlot1_Loaded(object sender, RoutedEventArgs e)
         {
-            int MetodsCount = 0;
-
-            foreach (bool el in IsCheckedMethod)
-            {
-                if (el) ++MetodsCount;
-            }
-
-            double GraphWidth;
-            unchecked
-            {
-                GraphWidth = this.ActualWidth / ((MetodsCount > 0) ? MetodsCount : 1);
-
-                WpfPlot1.Width = GraphWidth;
-                WpfPlot2.Width = GraphWidth;
-                WpfPlot3.Width = GraphWidth;
-
-                WpfPlot1.Visibility = IsCheckedMethod[0] ? Visibility.Visible : Visibility.Collapsed;
-                WpfPlot2.Visibility = IsCheckedMethod[1] ? Visibility.Visible : Visibility.Collapsed;
-                WpfPlot3.Visibility = IsCheckedMethod[2] ? Visibility.Visible : Visibility.Collapsed;
-            }
+            WpfPlot1.Width = this.ActualWidth;
+            WpfPlot1.Visibility = Visibility.Visible;
         }
 
         private void RectangleMethodItem_Click(object sender, RoutedEventArgs e)

@@ -63,10 +63,13 @@ namespace Programing_Labs.Pages
 
         private void BtnClear_Click(object sender, RoutedEventArgs e)
         {
-
+            PhoneBook.Clear();
+            TxtBxName.Clear();
+            TxtBxPhoneNumber.Clear();
+            TxtBxYear.Clear();
         }
 
-       
+
         #endregion
 
     }

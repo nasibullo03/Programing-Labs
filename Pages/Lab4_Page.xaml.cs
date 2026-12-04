@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
@@ -189,32 +189,27 @@ namespace Programing_Labs.Pages
 
       WpfPlot1.Plot.Title(quadraticFunction.GetFunctionFormula());
 
-      double min = LabsClases.GraphicPoint.GraphicPoints[0].Xi;
-      double max = LabsClases.GraphicPoint.GraphicPoints[0].Yi;
-
-      LabsClases.GraphicPoint.GraphicPoints.ForEach(el =>
+      double min = LabsClases.GraphicPoint.GraphicPoints.Min(point => point.Xi);
+      double max = LabsClases.GraphicPoint.GraphicPoints.Max(point => point.Xi);
+      if (min == max)
       {
-        if (el.Xi > max) max = el.Xi;
-        if (el.Xi < min) min = el.Xi;
-      });
-      if (min > (-max))
-        min = -max;
-      else if (max < Math.Abs(min))
-        max = Math.Abs(min);
+        min -= 1;
+        max += 1;
+      }
 
-
-      List<double> X = new List<double>();
-      List<double> Y = new List<double>();
-
-      for (double i = min; i <= max; i += 0.01)
+      const int plotPointCount = 1000;
+      double[] X = new double[plotPointCount];
+      double[] Y = new double[plotPointCount];
+      for (int i = 0; i < plotPointCount; ++i)
       {
-        Y.Add((quadraticFunction.A * Math.Pow(i, 2)) + (quadraticFunction.B * i) + quadraticFunction.C);
-        X.Add(i);
+        double x = min + (max - min) * i / (plotPointCount - 1);
+        X[i] = x;
+        Y[i] = (quadraticFunction.A * Math.Pow(x, 2)) + (quadraticFunction.B * x) + quadraticFunction.C;
       }
 
       WpfPlot1.Plot.AddScatter(
-          X.ToArray(),
-          Y.ToArray(),
+          X,
+          Y,
           markerShape: MarkerShape.none,
           lineWidth: 3,
           color: System.Drawing.Color.FromName("Red"),
@@ -227,6 +222,7 @@ namespace Programing_Labs.Pages
       legend.FontBold = true;
       legend.FontColor = System.Drawing.Color.DarkBlue;
 
+      WpfPlot1.Plot.AxisAuto();
       WpfPlot1.Refresh();
 
 
@@ -438,13 +434,14 @@ namespace Programing_Labs.Pages
 
     private void MenuItem_RandomGenerate_Click(object sender, RoutedEventArgs e)
     {
+        int n = 0;
       if (Check.CheckTextBoxesValues(OnStartUITextBoxes))
       {
         OnStartControls.ForEach(el => el.Visibility = Visibility.Collapsed);
         DataControls.ForEach(el => el.Visibility = Visibility.Visible);
         MenuItemNext.Visibility = Visibility.Collapsed;
 
-        int.TryParse(TxtBxN.Text, out int n);
+        int.TryParse(TxtBxN.Text, out n);
 
         if (LabsClases.GraphicPoint.EditMode)
           MenuItemBack.Visibility = Visibility.Visible;
@@ -475,14 +472,14 @@ namespace Programing_Labs.Pages
       if (GraphicPointList.Items.Count >= n)
         MenuItemAdd.Visibility = Visibility.Collapsed;
 
-      OlympSort.Data.Clear();
+      LabsClases.GraphicPoint.Clear();
 
       cancellationToken = new CancellationTokenSource();
 
 
       CancellationToken token = cancellationToken.Token;
 
-      OlympSort.Data.GererateData(n, token);
+      LabsClases.GraphicPoint.GenerateData(n, token);
     }
 
     private void MenuItem_FillManually_Click(object sender, RoutedEventArgs e)

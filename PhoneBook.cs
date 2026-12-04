@@ -38,6 +38,13 @@ namespace Programing_Labs
             await Task.Yield();
         }
 
+        public static void Clear()
+        {
+            PhoneBooks.Clear();
+            PhoneBooksCollection.Clear();
+            Count = 0;
+        }
+
         public static void Remove(PhoneBook item) => PhoneBooks.Remove(item);
         public static XmlSerializer Formatter = new XmlSerializer(typeof(PhoneBook));
         private static void Serialization(object serializableObject)
